@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kameela • Personal Website</title>
+  <meta name="description" content="Hi! I'm Kameela — a 13-year-old editor, anime lover, and Genshin Impact player from Nigeria. Check out my interests and YouTube channel @lunaxscaraa." />
+  <meta property="og:title" content="Kameela • Personal Website" />
+  <meta property="og:description" content="Editor • Genshin Impact • Anime • JSS3 • Nigeria • @lunaxscaraa" />
+  <meta name="theme-color" content="#7c3aed" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b12; --card:#131326; --muted:#a3a3c2; --text:#f5f5ff; --accent:#8b5cf6; --accent-2:#22d3ee; --chip:#1f1f3b;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;background:radial-gradient(1200px 800px at 100% 0%,rgba(139,92,246,.25),transparent 40%),radial-gradient(800px 600px at 0% 100%,rgba(34,211,238,.2),transparent 40%),var(--bg);color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    header{position:sticky;top:0;backdrop-filter:blur(10px);background:rgba(11,11,18,.6);border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+    .nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    .logo{display:flex;gap:.6rem;align-items:center;font-weight:700}
+    .logo-badge{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 10px 25px rgba(139,92,246,.35)}
+    .logo-badge span{font-weight:800}
+    nav ul{list-style:none;display:flex;gap:14px;padding:0;margin:0}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--muted)}
+    nav a:hover,nav a:focus{color:var(--text);background:rgba(255,255,255,.06)}
+
+    .hero{max-width:1100px;margin:32px auto 0;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:0 20px}
+    .card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+    .hero .intro{padding:26px}
+    h1{font-size:clamp(28px,4vw,44px);letter-spacing:.2px;margin:0 0 10px}
+    .subtitle{color:var(--muted);font-size:clamp(14px,2.4vw,18px);line-height:1.6}
+    .chips{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+    .chip{background:var(--chip);border:1px solid rgba(255,255,255,.08);padding:8px 12px;border-radius:999px;font-size:13px;color:#cfcff0}
+    .cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.10);display:inline-flex;align-items:center;gap:8px;font-weight:600}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b0b12}
+    .btn:hover{transform:translateY(-1px)}
+
+    .hero .pfp{min-height:280px;display:grid;place-items:center;padding:10px}
+    .pfp .frame{width:100%;aspect-ratio:1/1;border-radius:22px;background:radial-gradient(300px 300px at 20% 20%,rgba(139,92,246,.3),transparent 60%),radial-gradient(300px 300px at 80% 80%,rgba(34,211,238,.25),transparent 60%),url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1200&auto=format&fit=crop');background-size:cover;border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 25px 55px rgba(0,0,0,.45)}
+    .pfp .tag{position:relative;top:-18px;display:inline-block;background:rgba(11,11,18,.8);border:1px solid rgba(255,255,255,.08);padding:6px 10px;border-radius:10px;color:var(--muted);font-size:13px}
+
+    section{max-width:1100px;margin:26px auto;padding:0 20px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .tile{padding:20px;border-radius:18px}
+    .tile h3{margin:0 0 8px}
+    .tile p{margin:0;color:#c9c9e1;line-height:1.7}
+
+    .tile.acc{background:linear-gradient(160deg,#151531,#12122a);border:1px solid rgba(255,255,255,.08)}
+    .tile.soft{background:linear-gradient(160deg,#141428,#121225);border:1px solid rgba(255,255,255,.06)}
+
+    .list{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .list span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:8px 12px;border-radius:12px;font-size:13px;color:#dcdcf5}
+
+    .panel{padding:22px;border-radius:18px;background:linear-gradient(160deg,#13132a,#111123);border:1px solid rgba(255,255,255,.08)}
+
+    footer{max-width:1100px;margin:30px auto 60px;color:var(--muted);text-align:center;padding:0 20px}
+
+    .top{position:fixed;right:18px;bottom:18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b0b12;border:none;border-radius:14px;padding:12px 14px;font-weight:700;box-shadow:0 15px 35px rgba(139,92,246,.35);cursor:pointer}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav" role="navigation" aria-label="Main">
+      <a class="logo" href="#home" aria-label="Go to top">
+        <div class="logo-badge" aria-hidden="true"><span>KA</span></div>
+        <span>Kameela</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#interests">Interests</a></li>
+          <li><a href="#anime-genshin">Anime & Genshin</a></li>
+          <li><a href="#youtube">YouTube</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" tabindex="-1">
+    <section class="hero">
+      <div class="intro card" aria-labelledby="intro-title">
+        <h1 id="intro-title">Hey, I'm <span style="color:var(--accent-2)">Kameela</span> 👋</h1>
+        <p class="subtitle">I'm a <strong>13-year-old</strong> in <strong>JSS3</strong> from <strong>Nigeria</strong>. I love <strong>editing</strong>, <strong>playing Genshin Impact</strong>, and <strong>watching anime</strong>. Welcome to my little corner of the web!</p>
+        <div class="chips" aria-label="Quick facts">
+          <span class="chip">Age: 13</span>
+          <span class="chip">Class: JSS3</span>
+          <span class="chip">From: Nigeria 🇳🇬</span>
+          <span class="chip">Editor</span>
+          <span class="chip">Anime fan</span>
+          <span class="chip">Genshin player</span>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#youtube" aria-label="Jump to YouTube section">See my YouTube</a>
+          <a class="btn" href="#interests">Explore my interests</a>
+        </div>
+      </div>
+      <div class="pfp card" aria-hidden="false">
+        <div class="frame" role="img" aria-label="Gradient card with abstract background image"></div>
+        <span class="tag">✨ Creating, learning & having fun</span>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="grid">
+        <article class="tile acc">
+          <h3 id="about-title">About Me</h3>
+          <p>Hi! I'm <strong>Kameela</strong> — a student who loves creative projects. When I'm not studying, I'm usually editing videos, catching up on my favorite anime, or exploring Teyvat in Genshin Impact. I enjoy building skills and sharing what I learn.</p>
+        </article>
+        <article class="tile soft">
+          <h3>My Goals</h3>
+          <p>Keep improving my editing style, make fun content for YouTube, and connect with people who enjoy anime and gaming too. One step at a time! 💪</p>
+        </article>
+        <article class="tile soft">
+          <h3>Fun Facts</h3>
+          <div class="list" aria-label="Fun facts list">
+            <span>Fav vibe: lo-fi beats</span>
+            <span>solo worker </span>
+            <span>Keyboard shortcuts fan</span>
+            <span>Always learning</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="interests" aria-labelledby="interests-title">
+      <h2 id="interests-title" style="margin:6px 0 12px">What I Like</h2>
+      <div class="grid">
+        <article class="panel">
+          <h3>🎬 Editing</h3>
+          <p>I enjoy turning raw clips into smooth edits. I practice pacing, transitions, and matching cuts to music. I love trying new effects and improving with every video.</p>
+        </article>
+        <article class="panel">
+          <h3>🎮 Games</h3>
+          <p>Genshin Impact is my main game. I like exploring, building teams, and doing quests. I also check out other cozy or story-driven games when I can.</p>
+        </article>
+        <article class="panel">
+          <h3>📺 Anime</h3>
+          <p>From action to slice-of-life, anime inspires my editing and storytelling. I keep notes on scenes and openings that spark creative ideas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="anime-genshin" aria-labelledby="ag-title">
+      <div class="grid">
+        <article class="tile acc">
+          <h3 id="ag-title">Anime & Genshin Corner</h3>
+          <p>Some of my faves and things I’m into right now:</p>
+          <div class="list">
+            <span>OP/ED edits</span>
+            <span>Character AMVs</span>
+            <span>Exploring Teyvat</span>
+            <span>Daily commissions 😅</span>
+            <span>Trying new teams</span>
+          </div>
+        </article>
+        <article class="tile soft">
+          <h3>Editing Ideas</h3>
+          <p>• Sync cuts to drum hits<br/>• Match transitions to character moves<br/>• Use color grading for mood<br/>• Keep clips short & snappy</p>
+        </article>
+        <article class="tile soft">
+          <h3>Currently Learning</h3>
+          <p>• Better audio mixing<br/>• Motion blur & masking<br/>• Thumbnail composition</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="youtube" aria-labelledby="yt-title">
+      <div class="panel">
+        <h2 id="yt-title" style="margin:0 0 8px">My YouTube Channel</h2>
+        <p>I'm <strong>@lunaxscaraa</strong> on YouTube — I post edits and creative videos. Check it out and say hi!</p>
+        <p>
+          <a class="btn primary" href="https://www.youtube.com/@lunaxscaraa" target="_blank" rel="noopener">Visit @lunaxscaraa</a>
+          <a class="btn" href="#about">Back to top</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Kameela — Made with curiosity and good vibes.</p>
+  </footer>
+
+  <button class="top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
